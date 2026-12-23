@@ -1,0 +1,41 @@
+name: Ensure contact footer and Chainlink writeup
+
+on:
+  push:
+    paths:
+      - '.github/workflows/ensure-contact.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ensure:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add email footer and update writeup
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          email='stillj046@gmail.com'
+          p=pathlib.Path('index.html'); s=p.read_text()
+          if email not in s:
+              footer=f'<footer style="padding:24px;text-align:center"><p>Contact: <a href="mailto:{email}">{email}</a></p></footer>'
+              s=s.replace('</body>', footer+'</body>', 1) if '</body>' in s else s+footer
+              p.write_text(s)
+          r=pathlib.Path('README.md'); t=r.read_text() if r.exists() else ''
+          marker='## Chainlink update (23 Dec 2026)'
+          if marker not in t:
+              t+=f"\n\n{marker}\n\nOrbitSend Chainlink build deployed to GitHub Pages: https://cryptdon80.github.io/orbitsend-chainlink/ . This build adds chainlink.js and chainlink.css alongside the scheduled-transfer app, with the morphing hamburger panel and rotating SEAL words (Savings, Vesting, Milestones, Family support, Payroll, Everything) verified live. Contact: {email}.\n"
+              r.write_text(t)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html README.md
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Add contact email and Chainlink writeup"
+          git push
