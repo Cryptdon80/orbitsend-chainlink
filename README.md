@@ -470,3 +470,8 @@ Three planning tools in `super.js`, shown in the Planner tools section and linke
 3. Receiver readiness card. Phase, next action and what to have ready in the receiver timezone. It never asks for the claim link or the PIN.
 
 Tests: `tests/super.test.js`, included in `npm test`. Testnet only, deadline Dec 29, 2026 for Stellar Hacks Full Orbit.
+
+
+## Chainlink update (23 Dec 2026)
+
+OrbitSend Chainlink build deployed to GitHub Pages: https://cryptdon80.github.io/orbitsend-chainlink/ . This build adds chainlink.js and chainlink.css alongside the scheduled-transfer app, with the morphing hamburger panel and rotating SEAL words (Savings, Vesting, Milestones, Family support, Payroll, Everything) verified live. Contact: stillj046@gmail.com.
